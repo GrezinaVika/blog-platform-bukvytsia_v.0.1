@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Буквица{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-primary/20 bg-background/95 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                    Б
+                </div>
+                <h1 class="text-2xl font-bold text-primary">Буквица</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ url_for('create_post') }}" class="px-4 py-2 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white rounded-lg font-semibold">
+                    ✏️ Новый пост
+                </a>
+                <a href="{{ url_for('logout') }}" class="px-4 py-2 border border-primary/20 text-primary hover:bg-primary/5 rounded-lg">
+                    Выход
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="border-t border-primary/10 bg-background/50">
+            <div class="max-w-7xl mx-auto px-4 flex gap-8">
+                <a href="{{ url_for('dashboard', tab='feed') }}" 
+                   class="py-4 px-2 text-sm font-medium border-b-2 {% if active_tab == 'feed' %}border-primary text-primary{% else %}border-transparent text-muted-foreground hover:text-foreground{% endif %}">
+                    📰 Лента
+                </a>
+                <a href="{{ url_for('dashboard', tab='profile') }}" 
+                   class="py-4 px-2 text-sm font-medium border-b-2 {% if active_tab == 'profile' %}border-primary text-primary{% else %}border-transparent text-muted-foreground hover:text-foreground{% endif %}">
+                    👤 Профиль
+                </a>
+                <a href="{{ url_for('dashboard', tab='friends') }}" 
+                   class="py-4 px-2 text-sm font-medium border-b-2 {% if active_tab == 'friends' %}border-primary text-primary{% else %}border-transparent text-muted-foreground hover:text-foreground{% endif %}">
+                    👥 Друзья
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% if active_tab == 'feed' %}
+            {% include 'feed.html' %}
+        {% elif active_tab == 'profile' %}
+            {% include 'profile.html' %}
+        {% elif active_tab == 'friends' %}
+            {% include 'friends.html' %}
+        {% endif %}
+    </main>
+</div>
+{% endblock %}
+

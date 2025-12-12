@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Буквица - Платформа для блогов{% endblock %}</title>
+    <meta name="description" content="Делитесь историями, найдите вдохновение">
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles/globals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-background text-foreground">
+    {% block content %}{% endblock %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

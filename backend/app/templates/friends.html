@@ -1,0 +1,72 @@
+<div class="grid gap-6 max-w-4xl">
+    <div class="p-6 border border-primary/20 rounded-lg bg-card">
+        <h2 class="text-2xl font-bold text-primary mb-4">Найти авторов</h2>
+        <form method="GET" action="{{ url_for('dashboard', tab='friends') }}" class="flex gap-2">
+            <input 
+                type="text" 
+                name="search" 
+                placeholder="Поиск по имени или email..." 
+                value="{{ search_query or '' }}"
+                class="flex-1 px-4 py-2 border border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+            >
+            <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg">
+                🔍
+            </button>
+        </form>
+    </div>
+
+    <div class="grid gap-4">
+        {% if filtered_users %}
+            {% for user in filtered_users %}
+            <div class="p-4 border border-primary/20 rounded-lg hover:border-primary/40 transition-colors bg-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">{{ user.avatar }}</div>
+                        <div>
+                            <p class="font-semibold text-foreground">{{ user.name }}</p>
+                            <p class="text-sm text-muted-foreground">{{ user.email }}</p>
+                            {% if user.bio %}
+                            <p class="text-sm text-foreground mt-1">{{ user.bio }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <form method="POST" action="{{ url_for('toggle_follow', user_id=user.id) }}" class="inline">
+                        <button type="submit" class="px-4 py-2 rounded-lg {% if user.id in current_user.following_ids %}bg-destructive hover:bg-destructive/90{% else %}bg-primary hover:bg-primary/90{% endif %} text-white">
+                            {% if user.id in current_user.following_ids %}Отписаться{% else %}Подписаться{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="p-6 border border-primary/20 rounded-lg text-center bg-card">
+                <p class="text-muted-foreground">Авторов не найдено</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if current_user.following %}
+    <div class="p-6 border border-primary/20 rounded-lg bg-card">
+        <h2 class="text-xl font-bold text-primary mb-4">На подписке ({{ current_user.following|length }})</h2>
+        <div class="space-y-2">
+            {% for follow_id in current_user.following_ids %}
+                {% set user = all_users|selectattr('id', 'equalto', follow_id)|first %}
+                {% if user %}
+                <div class="p-3 bg-muted/50 rounded-lg flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">{{ user.avatar }}</span>
+                        <span class="font-semibold text-foreground">{{ user.name }}</span>
+                    </div>
+                    <form method="POST" action="{{ url_for('toggle_follow', user_id=user.id) }}" class="inline">
+                        <button type="submit" class="px-2 py-1 text-sm text-destructive hover:bg-destructive/10 rounded">
+                            ✕
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+

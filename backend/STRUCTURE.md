@@ -123,9 +123,10 @@ API endpoints, организованные по функциональност�
 - `fastapi` - веб-фреймворк
 - `sqlalchemy` - ORM
 - `pydantic` - валидация данных
-- `python-jose` - JWT токены
-- `passlib` - хеширование паролей
+- `pyjwt` - JWT токены
+- `passlib` + `bcrypt` - хеширование паролей
 - `uvicorn` - ASGI сервер
+- `jinja2` - шаблонизатор для веб-страниц
 
 ## Расширение
 

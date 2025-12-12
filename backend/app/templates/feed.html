@@ -1,0 +1,71 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Основная лента -->
+    <div class="lg:col-span-2 space-y-6">
+        {% if posts %}
+            {% for post in posts %}
+                {% include 'post_card.html' %}
+            {% endfor %}
+        {% else %}
+            <div class="p-6 border border-primary/20 rounded-lg text-center">
+                <p class="text-muted-foreground text-lg">Нет постов для отображения</p>
+                <p class="text-muted-foreground text-sm mt-2">Подпишитесь на авторов, чтобы видеть их посты</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Боковая панель с рекомендациями -->
+    <div class="space-y-4">
+        {% if recommended_authors %}
+        <div class="p-4 border border-primary/20 rounded-lg sticky top-24">
+            <h3 class="font-semibold text-foreground mb-4">Рекомендуемые авторы</h3>
+            <div class="space-y-4">
+                {% for author in recommended_authors %}
+                <div class="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">{{ author.avatar }}</span>
+                        <div>
+                            <p class="text-sm font-semibold text-foreground">{{ author.name }}</p>
+                            <p class="text-xs text-muted-foreground">{{ author.posts_count }} постов</p>
+                        </div>
+                    </div>
+                    <form method="POST" action="{{ url_for('toggle_follow', user_id=author.id) }}" class="inline">
+                        <button type="submit" class="px-3 py-1 text-sm bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white rounded">
+                            Подписаться
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="p-4 border border-primary/20 rounded-lg">
+            <h3 class="font-semibold text-foreground mb-4">Все пользователи</h3>
+            <div class="space-y-2 max-h-96 overflow-y-auto">
+                {% for user in all_users %}
+                    {% if user.id != current_user.id %}
+                    <div class="flex items-center justify-between p-2 hover:bg-muted/50 rounded">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">{{ user.avatar }}</span>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-foreground">{{ user.name }}</p>
+                                <p class="text-xs text-muted-foreground">{{ user.posts_count }} постов</p>
+                            </div>
+                        </div>
+                        {% if user.id not in current_user.following_ids %}
+                        <form method="POST" action="{{ url_for('toggle_follow', user_id=user.id) }}" class="inline">
+                            <button type="submit" class="px-2 py-1 text-xs border border-primary/20 text-primary hover:bg-primary/5 rounded">
+                                +
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="text-xs text-primary font-semibold">✓</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
